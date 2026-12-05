@@ -711,63 +711,50 @@
       // Ignore storage quota errors
     }
 
-    if (cfg.rsvp.webhookUrl) {
+    const submitBtn = $("rsvpSubmitBtn");
+    const origSubmitText = submitBtn ? submitBtn.textContent : "Submit";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = cfg.rsvp.savingLabel || "Saving...";
+    }
+
+    const endpointUrl = cfg.rsvp.googleSheetWebhookUrl || cfg.rsvp.webhookUrl;
+    if (endpointUrl) {
       try {
-        await fetch(cfg.rsvp.webhookUrl, {
+        await fetch(endpointUrl, {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-      } catch (err) {
-        rsvpError.textContent = "Could not send online right now, please try again.";
-        rsvpError.classList.remove("is-hidden");
-        return;
+      } catch (_) {
+        try {
+          await fetch(endpointUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        } catch (err2) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origSubmitText;
+          }
+          rsvpError.textContent = "Could not save online right now, please try again.";
+          rsvpError.classList.remove("is-hidden");
+          return;
+        }
       }
     }
 
-    const rsvpMessageText =
-      `RSVP for ${cfg.cover.coupleNames} Reception\n` +
-      `Name: ${payload.name}\n` +
-      `Guest Mobile: ${payload.phone}\n` +
-      `Attending: ${payload.attending}\n` +
-      `Guests: ${payload.guests}` +
-      `${cfg.rsvp.fields.hotelEnabled ? `\nHotel Stay: ${payload.hotelStay}` : ""}` +
-      `${payload.notes ? `\nBlessings/Message: ${payload.notes}` : ""}`;
-    const encodedMsg = encodeURIComponent(rsvpMessageText);
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origSubmitText;
+    }
 
     const deliveryBox = $("rsvpDeliveryActions");
     if (deliveryBox) {
       deliveryBox.innerHTML = "";
-      const recipients = Array.isArray(cfg.rsvp.recipients) && cfg.rsvp.recipients.length
-        ? cfg.rsvp.recipients
-        : cfg.rsvp.whatsappNumber
-          ? [{ label: "Send via WhatsApp", number: cfg.rsvp.whatsappNumber, smsNumber: `+${String(cfg.rsvp.whatsappNumber).replace(/\D/g, "")}` }]
-          : [];
-
-      recipients.forEach((rec) => {
-        const waNum = String(rec.number).replace(/\D/g, "");
-        if (!waNum) return;
-        const a = document.createElement("a");
-        a.className = "rsvp-delivery-link";
-        a.href = `https://wa.me/${waNum}?text=${encodedMsg}`;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = rec.label;
-        deliveryBox.appendChild(a);
-      });
-
-      if (recipients.length && recipients[0].smsNumber) {
-        const smsA = document.createElement("a");
-        smsA.className = "rsvp-delivery-link";
-        smsA.href = `sms:${recipients[0].smsNumber}?body=${encodedMsg}`;
-        smsA.textContent = "Send via SMS";
-        deliveryBox.appendChild(smsA);
-      }
-    }
-
-    if (cfg.rsvp.whatsappNumber) {
-      const targetPhone = String(cfg.rsvp.whatsappNumber).replace(/\D/g, "");
-      window.open(`https://wa.me/${targetPhone}?text=${encodedMsg}`, "_blank", "noopener");
+      deliveryBox.classList.add("is-hidden");
     }
 
     rsvpForm.classList.add("is-hidden");

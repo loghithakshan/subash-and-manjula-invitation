@@ -131,13 +131,13 @@ window.INVITATION_CONFIG = {
     modalTitle: "Confirm Your Attendance",
     deadlineText: "Kindly RSVP by January 25, 2027",
     submitLabel: "Submit",
-    successMessage: "Thank you! Your RSVP and warm wishes for Subash & Manjula have been recorded.",
+    savingLabel: "Saving...",
+    successMessage: "Thank you! Your RSVP and warm wishes for Subash & Manjula have been saved.",
+    // Paste your deployed Google Apps Script Web App URL (ending in /exec) below:
+    googleSheetWebhookUrl: "",
+    // Passcode to view the private /responses.html guest list dashboard:
+    responsesPasscode: "2027",
     webhookUrl: "",
-    whatsappNumber: "918667589220",
-    recipients: [
-      { label: "Send via WhatsApp (Subash)", number: "918667589220", smsNumber: "+918667589220" },
-      { label: "Send via WhatsApp (Manjula)", number: "919092560345", smsNumber: "+919092560345" }
-    ],
     fields: {
       nameLabel: "Your Name",
       namePlaceholder: "Full Name",
