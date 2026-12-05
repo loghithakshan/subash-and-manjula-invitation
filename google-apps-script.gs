@@ -1,19 +1,21 @@
 /**
  * Google Apps Script — Velvet Promise RSVP Storage (Subash Chandra Bose & Manjula)
  *
- * SETUP STEPS (2 minutes):
- * 1. Create a new Google Sheet at https://sheets.new
- * 2. Click Extensions -> Apps Script
- * 3. Delete any sample code and paste this entire script, then click Save
- * 4. Click Deploy -> New deployment -> Select type: "Web app"
- *    - Description: "Wedding RSVP"
+ * Works BOTH as a sheet-bound script (Extensions -> Apps Script) AND as a
+ * standalone script at https://script.google.com (auto-creates your Google Sheet
+ * in Google Drive and saves its ID in Script Properties).
+ *
+ * DEPLOYMENT:
+ * 1. Click Save
+ * 2. Click Deploy -> New deployment -> Web app
  *    - Execute as: "Me"
  *    - Who has access: "Anyone"
- * 5. Click Deploy, authorize permissions, and copy the Web App URL (ends with /exec)
- * 6. Paste that URL into config.js -> rsvp.googleSheetWebhookUrl
+ * 3. Authorize & copy the Web App URL (ends with /exec)
+ * 4. Paste that URL into config.js -> rsvp.googleSheetWebhookUrl
  */
 
 const SHEET_NAME = "RSVPs";
+const PROP_SHEET_ID = "RSVP_SPREADSHEET_ID";
 const HEADERS = [
   "Timestamp",
   "Name",
@@ -23,25 +25,50 @@ const HEADERS = [
   "Blessings / Message"
 ];
 
+function getOrCreateSpreadsheet() {
+  let ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss) return ss;
+
+  const props = PropertiesService.getScriptProperties();
+  const savedId = props.getProperty(PROP_SHEET_ID);
+  if (savedId) {
+    try {
+      return SpreadsheetApp.openById(savedId);
+    } catch (_) {
+      // Saved spreadsheet was deleted/inaccessible; create a fresh one below
+    }
+  }
+
+  ss = SpreadsheetApp.create("Subash Chandra Bose & Manjula — Wedding RSVPs");
+  props.setProperty(PROP_SHEET_ID, ss.getId());
+  return ss;
+}
+
 function getOrCreateSheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getOrCreateSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
+    const firstSheet = ss.getSheets()[0];
+    if (firstSheet && firstSheet.getLastRow() === 0 && firstSheet.getName() === "Sheet1") {
+      firstSheet.setName(SHEET_NAME);
+      sheet = firstSheet;
+    } else {
+      sheet = ss.insertSheet(SHEET_NAME);
+    }
   }
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
     sheet.setFrozenRows(1);
   }
-  return sheet;
+  return { ss, sheet };
 }
 
 function doPost(e) {
   try {
     const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
     const data = JSON.parse(raw);
-    const sheet = getOrCreateSheet();
+    const { sheet } = getOrCreateSheet();
 
     sheet.appendRow([
       data.submittedAt || new Date().toISOString(),
@@ -64,7 +91,7 @@ function doPost(e) {
 
 function doGet() {
   try {
-    const sheet = getOrCreateSheet();
+    const { ss, sheet } = getOrCreateSheet();
     const values = sheet.getDataRange().getValues();
     const rows = [];
 
@@ -82,7 +109,7 @@ function doGet() {
     }
 
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, responses: rows }))
+      .createTextOutput(JSON.stringify({ ok: true, sheetUrl: ss.getUrl(), responses: rows }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService

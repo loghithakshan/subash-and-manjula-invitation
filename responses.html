@@ -258,6 +258,7 @@
           <option value="decline">Declined Only</option>
         </select>
         <button id="refreshBtn" type="button" class="btn btn-outline">Refresh</button>
+        <a id="openSheetBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline is-hidden">Open Google Sheet</a>
         <button id="exportCsvBtn" type="button" class="btn">Export CSV</button>
       </div>
 
@@ -338,6 +339,10 @@
         try {
           const res = await fetch(sheetUrl);
           const data = await res.json();
+          if (data && data.sheetUrl) {
+            $("openSheetBtn").href = data.sheetUrl;
+            $("openSheetBtn").classList.remove("is-hidden");
+          }
           if (data && Array.isArray(data.responses)) {
             allRows = data.responses.slice().reverse();
           } else {
