@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation — Velvet Promise</title>
+  <meta name="description" content="You are warmly invited to celebrate our wedding day." />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23380618'/%3E%3Ctext x='16' y='20.5' text-anchor='middle' font-family='Georgia,serif' font-size='11' fill='%23E7D0A9'%3ES%26amp;M%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Imperial+Script&family=Ovo&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Stage 0: Initial 3D Envelope Cover Screen -->
+  <div id="weiOverlay" class="cover-overlay" role="button" tabindex="0" aria-label="Open wedding invitation">
+    <div class="cover-envelope-stage">
+      <img
+        src="assets/cover-envelope.jpg"
+        alt="Burgundy velvet wedding invitation envelope"
+        class="cover-envelope-img"
+      />
+      <!-- Rising 3D Ivory Card inside pocket -->
+      <div class="cover-3d-card" aria-hidden="true">
+        <div class="cover-3d-card-inner">
+          <span class="cover-3d-card-script">Reception</span>
+          <span id="cover3dNames" class="cover-3d-card-names">Subash &amp; Manjula</span>
+          <span id="cover3dDate" class="cover-3d-card-date">9 FEBRUARY 2027</span>
+        </div>
+      </div>
+      <!-- Swinging 3D Velvet Flap -->
+      <div class="cover-3d-flap" aria-hidden="true">
+        <div class="cover-3d-flap-front"></div>
+        <div class="cover-3d-flap-back"></div>
+      </div>
+      <div class="cover-typography">
+        <p id="coverIntro" class="cover-intro"></p>
+        <h1 id="coverCoupleNames" class="cover-names"></h1>
+        <div class="cover-hairline" aria-hidden="true"></div>
+        <div class="cover-cta-wrap">
+          <span id="coverClickPrompt" class="cover-cta-text"></span>
+          <span class="cover-chevron" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div id="coverMonogram" class="cover-seal-monogram" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Velvet Curtain Opening Transition -->
+  <div id="weiRevealCurtain" class="reveal-curtain" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-crest">
+      <span id="curtainMonogram" class="curtain-monogram"></span>
+    </div>
+  </div>
+
+  <!-- Persistent Audio Toggle -->
+  <button
+    id="weiAudioBtn"
+    class="audio-btn is-hidden"
+    type="button"
+    aria-label="Toggle background music"
+    aria-pressed="false"
+  >
+    <svg id="audioIconPlay" class="audio-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8 5.14v14l11-7-11-7z" />
+    </svg>
+    <svg id="audioIconPause" class="audio-icon is-hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+    </svg>
+  </button>
+  <audio id="weiAudioEl" loop preload="auto"></audio>
+
+  <!-- Main 440px Mobile-First Centered Invitation Canvas -->
+  <main class="invitation-shell">
+    <div class="invitation-canvas">
+
+      <!-- Section 1: Hero Archway & Ornate Welcome Card -->
+      <section class="section-hero" aria-label="Wedding Hero and Welcome">
+        <div class="hero-stage">
+          <img
+            src="assets/hero-archway.jpg"
+            alt="Classical grand archway with burgundy velvet curtains and chandelier"
+            class="hero-archway-img"
+          />
+          <div class="hero-sunbeam" aria-hidden="true"></div>
+          <div class="hero-sparkles" aria-hidden="true">
+            <span class="sparkle s1"></span>
+            <span class="sparkle s2"></span>
+            <span class="sparkle s3"></span>
+            <span class="sparkle s4"></span>
+            <span class="sparkle s5"></span>
+            <span class="sparkle s6"></span>
+            <span class="sparkle s7"></span>
+            <span class="sparkle s8"></span>
+          </div>
+          <div class="hero-lockup">
+            <div class="hero-names">
+              <span id="heroFirstName" class="hero-name-line"></span>
+              <span id="heroAmpersand" class="hero-amp"></span>
+              <span id="heroSecondName" class="hero-name-line"></span>
+            </div>
+            <div class="diamond-rule diamond-rule--gold" aria-hidden="true">
+              <span class="rule-line"></span><span class="rule-diamond"></span><span class="rule-line"></span>
+            </div>
+            <p id="heroDateDisplay" class="hero-date"></p>
+          </div>
+          <div class="hero-bottom-fade" aria-hidden="true"></div>
+        </div>
+
+        <div class="welcome-card-stage">
+          <div class="welcome-frame-wrap">
+            <img
+              src="assets/ivory-card-frame.jpg"
+              alt="Ornate gilded ivory invitation frame"
+              class="welcome-frame-img"
+            />
+            <div class="welcome-card-content">
+              <h2 id="welcomeHeading" class="script-heading script-heading--wine reveal-up"></h2>
+              <div class="flourish-divider flourish-divider--wine reveal-up" aria-hidden="true">
+                <svg viewBox="0 0 220 20" fill="none">
+                  <path d="M12 10H88M132 10H208" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
+                  <path d="M94 10C100 4 106 4 110 10C114 4 120 4 126 10C120 16 114 16 110 10C106 16 100 16 94 10Z" stroke="currentColor" stroke-width="1" />
+                  <circle cx="110" cy="10" r="2" fill="currentColor" />
+                </svg>
+              </div>
+              <div id="welcomeParagraphs" class="welcome-paragraphs reveal-up"></div>
+              <p id="welcomeJoinUs" class="welcome-join-script reveal-up"></p>
+              <p id="welcomeDateText" class="welcome-date-text reveal-up"></p>
+              <div class="diamond-rule diamond-rule--gold reveal-up" aria-hidden="true">
+                <span class="rule-line"></span><span class="rule-diamond"></span><span class="rule-line"></span>
+              </div>
+              <div class="welcome-time-block reveal-up">
+                <p id="welcomeEventLabel" class="welcome-event-label"></p>
+                <p id="welcomeStartsAt" class="welcome-starts-at"></p>
+                <p id="welcomeTimeText" class="welcome-time-text"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Couple Portrait Feature #1 -->
+      <section class="section-portrait" aria-label="Couple Portrait">
+        <div class="portrait-glow">
+          <img id="primaryPortraitImg" src="assets/couple-1.jpg" alt="Couple portrait" class="portrait-img" />
+          <div class="portrait-vignette" aria-hidden="true"></div>
+        </div>
+        <div class="satin-drape-divider" aria-hidden="true">
+          <svg viewBox="0 0 440 70" preserveAspectRatio="none">
+            <path d="M0,12 Q110,56 220,24 T440,18 L440,70 L0,70 Z" fill="#380618" />
+            <path d="M0,18 Q130,52 240,22 T440,24" stroke="#C9A875" stroke-opacity="0.35" stroke-width="1.2" fill="none" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- Section 3: Countdown Section -->
+      <section class="section-countdown" aria-label="Wedding Countdown">
+        <img src="assets/velvet-floral-bg.jpg" alt="" class="velvet-bg-img" aria-hidden="true" />
+        <div class="velvet-bg-overlay" aria-hidden="true"></div>
+
+        <!-- Drifting Petals -->
+        <div class="petals-layer" aria-hidden="true">
+          <span class="petal p1"></span>
+          <span class="petal p2"></span>
+          <span class="petal p3"></span>
+          <span class="petal p4"></span>
+          <span class="petal p5"></span>
+          <span class="petal p6"></span>
+        </div>
+
+        <div class="countdown-inner">
+          <h2 id="countdownHeading" class="script-heading script-heading--gold reveal-up"></h2>
+          <div class="flourish-divider flourish-divider--gold reveal-up" aria-hidden="true">
+            <svg viewBox="0 0 220 20" fill="none">
+              <path d="M12 10H88M132 10H208" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
+              <path d="M94 10C100 4 106 4 110 10C114 4 120 4 126 10C120 16 114 16 110 10C106 16 100 16 94 10Z" stroke="currentColor" stroke-width="1" />
+              <circle cx="110" cy="10" r="2" fill="currentColor" />
+            </svg>
+          </div>
+
+          <div id="countdownContainer" class="countdown-grid" aria-live="polite">
+            <div class="cd-unit" data-unit="days">
+              <div class="cd-value" id="cdDays">00</div>
+              <div class="cd-label" id="cdDaysLabel">Days</div>
+            </div>
+            <div class="cd-colon" aria-hidden="true">:</div>
+            <div class="cd-unit" data-unit="hours">
+              <div class="cd-value" id="cdHours">00</div>
+              <div class="cd-label" id="cdHoursLabel">Hours</div>
+            </div>
+            <div class="cd-colon" aria-hidden="true">:</div>
+            <div class="cd-unit" data-unit="minutes">
+              <div class="cd-value" id="cdMinutes">00</div>
+              <div class="cd-label" id="cdMinutesLabel">Minutes</div>
+            </div>
+            <div class="cd-colon" aria-hidden="true">:</div>
+            <div class="cd-unit" data-unit="seconds">
+              <div class="cd-value" id="cdSeconds">00</div>
+              <div class="cd-label" id="cdSecondsLabel">Seconds</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: The Venue (Ivory Parchment Card) -->
+      <section class="section-ivory-top" aria-label="The Venue">
+        <div class="burgundy-to-ivory-transition" aria-hidden="true">
+          <div class="chandelier-sway">
+            <svg viewBox="0 0 120 110" fill="none" class="chandelier-svg">
+              <line x1="60" y1="0" x2="60" y2="24" stroke="#C9A875" stroke-width="1.5" />
+              <path d="M36 42 C36 28, 84 28, 84 42" stroke="#C9A875" stroke-width="1.5" fill="none" />
+              <path d="M22 58 C22 44, 98 44, 98 58" stroke="#C9A875" stroke-width="1.4" fill="none" />
+              <path d="M44 58 L60 94 L76 58 Z" stroke="#C9A875" stroke-width="1.2" fill="#FFF7E8" fill-opacity="0.3" />
+              <circle cx="22" cy="60" r="3" fill="#F3E7CE" />
+              <circle cx="38" cy="54" r="3" fill="#F3E7CE" />
+              <circle cx="60" cy="48" r="3.5" fill="#FFF5E3" />
+              <circle cx="82" cy="54" r="3" fill="#F3E7CE" />
+              <circle cx="98" cy="60" r="3" fill="#F3E7CE" />
+              <circle cx="60" cy="98" r="3.5" fill="#F3E7CE" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="ivory-card">
+          <h2 id="venueHeading" class="script-heading script-heading--wine reveal-up"></h2>
+          <div class="flourish-divider flourish-divider--wine reveal-up" aria-hidden="true">
+            <svg viewBox="0 0 220 20" fill="none">
+              <path d="M12 10H88M132 10H208" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
+              <path d="M94 10C100 4 106 4 110 10C114 4 120 4 126 10C120 16 114 16 110 10C106 16 100 16 94 10Z" stroke="currentColor" stroke-width="1" />
+              <circle cx="110" cy="10" r="2" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h3 id="venueName" class="venue-name reveal-up"></h3>
+          <div class="diamond-rule diamond-rule--gold reveal-up" aria-hidden="true">
+            <span class="rule-line"></span><span class="rule-diamond"></span><span class="rule-line"></span>
+          </div>
+          <p id="venueAddress" class="venue-address reveal-up"></p>
+
+          <div class="venue-photo-wrap reveal-up">
+            <img id="venuePhotoImg" src="assets/venue-hall.jpg" alt="Wedding Venue" class="venue-photo-img" />
+          </div>
+
+          <a id="venueMapBtn" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn reveal-up">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
+            </svg>
+            <span id="venueMapBtnText">Google Maps</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 5: The Details (Stay, FAQ, Gifts) -->
+      <section class="section-details" aria-label="Wedding Details">
+        <div class="ivory-card ivory-card--details">
+          <h2 id="detailsHeading" class="script-heading script-heading--wine reveal-up"></h2>
+          <div class="flourish-divider flourish-divider--wine reveal-up" aria-hidden="true">
+            <svg viewBox="0 0 220 20" fill="none">
+              <path d="M12 10H88M132 10H208" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
+              <path d="M94 10C100 4 106 4 110 10C114 4 120 4 126 10C120 16 114 16 110 10C106 16 100 16 94 10Z" stroke="currentColor" stroke-width="1" />
+              <circle cx="110" cy="10" r="2" fill="currentColor" />
+            </svg>
+          </div>
+
+          <!-- Hospitality & Timing -->
+          <div id="stayBlock" class="detail-subsection reveal-up">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="25" r="14" stroke="#A8824A" stroke-width="1.6" />
+                <path d="M24 17v9l6 3.5" stroke="#A8824A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18 8h12" stroke="#A8824A" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 id="stayTitle" class="detail-subtitle"></h3>
+            <div class="diamond-rule diamond-rule--gold" aria-hidden="true">
+              <span class="rule-line"></span><span class="rule-diamond"></span><span class="rule-line"></span>
+            </div>
+            <p id="stayDescription" class="detail-copy"></p>
+            <a id="stayBtn" href="#" class="pill-btn pill-btn--sm">
+              <span id="stayBtnText"></span>
+            </a>
+          </div>
+
+          <!-- FAQ -->
+          <div id="faqBlock" class="detail-subsection reveal-up">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M8 12h32a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H20l-8 6v-6H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" stroke="#A8824A" stroke-width="1.6" stroke-linejoin="round" />
+                <circle cx="18" cy="23" r="1.6" fill="#A8824A" />
+                <circle cx="24" cy="23" r="1.6" fill="#A8824A" />
+                <circle cx="30" cy="23" r="1.6" fill="#A8824A" />
+              </svg>
+            </div>
+            <h3 id="faqTitle" class="detail-subtitle"></h3>
+            <div class="diamond-rule diamond-rule--gold" aria-hidden="true">
+              <span class="rule-line"></span><span class="rule-diamond"></span><span class="rule-line"></span>
+            </div>
+            <div id="faqList" class="faq-list"></div>
+          </div>
+
+          <!-- Champagne Satin Ribbon Wave -->
+          <div class="ribbon-divider" aria-hidden="true">
+            <svg viewBox="0 0 440 44" preserveAspectRatio="none">
+              <path d="M0,22 C110,4 220,40 330,18 C385,7 415,18 440,22" stroke="#D5BC91" stroke-width="10" stroke-opacity="0.45" fill="none" />
+              <path d="M0,22 C110,4 220,40 330,18 C385,7 415,18 440,22" stroke="#B6925A" stroke-width="1.2" stroke-opacity="0.7" fill="none" />
+            </svg>
+          </div>
+
+          <!-- Gift / Registry -->
+          <div id="giftsBlock" class="detail-subsection reveal-up">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 50" fill="none">
+                <rect x="8" y="20" width="32" height="22" rx="2" stroke="#A8824A" stroke-width="1.6" />
+                <rect x="6" y="14" width="36" height="6" rx="1.5" stroke="#A8824A" stroke-width="1.6" />
+                <path d="M24 14v28M24 14c-3-6-10-6-10-1s7 1 10 1zm0 0c3-6 10-6 10-1s-7 1-10 1z" stroke="#A8824A" stroke-width="1.6" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <p id="giftsOverline" class="gifts-overline"></p>
+            <p id="giftsScript" class="gifts-script"></p>
+            <div class="diamond-rule diamond-rule--gold" aria-hidden="true">
+              <span class="rule-line"></span><span class="rule-diamond"></span><span class="rule-line"></span>
+            </div>
+            <div id="giftsParagraphs" class="detail-copy detail-copy--gifts"></div>
+            <a id="giftsBtn" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--sm is-hidden">
+              <span id="giftsBtnText"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ivory-to-burgundy-transition" aria-hidden="true"></div>
+      </section>
+
+      <!-- Section 6: Dress Code -->
+      <section class="section-dresscode" aria-label="Dress Code">
+        <img src="assets/velvet-floral-bg.jpg" alt="" class="velvet-bg-img" aria-hidden="true" />
+        <div class="velvet-bg-overlay" aria-hidden="true"></div>
+
+        <div class="dresscode-inner">
+          <h2 id="dressHeading" class="script-heading script-heading--gold reveal-up"></h2>
+          <div class="flourish-divider flourish-divider--gold reveal-up" aria-hidden="true">
+            <svg viewBox="0 0 220 20" fill="none">
+              <path d="M12 10H88M132 10H208" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
+              <path d="M94 10C100 4 106 4 110 10C114 4 120 4 126 10C120 16 114 16 110 10C106 16 100 16 94 10Z" stroke="currentColor" stroke-width="1" />
+              <circle cx="110" cy="10" r="2" fill="currentColor" />
+            </svg>
+          </div>
+          <p id="dressTagline" class="dress-tagline reveal-up"></p>
+
+          <div class="dress-visual-wrap">
+            <div class="spotlight-beam spotlight-left" aria-hidden="true"></div>
+            <div class="spotlight-beam spotlight-right" aria-hidden="true"></div>
+            <img
+              src="assets/dress-code-festive.jpg"
+              alt="Festive wedding reception attire illustration"
+              class="dress-guests-img"
+            />
+          </div>
+
+          <div id="dressSwatches" class="swatch-row" aria-label="Dress code color palette"></div>
+
+          <div id="dressInstructions" class="dress-instructions reveal-up"></div>
+        </div>
+      </section>
+
+      <!-- Section 7: Interactive RSVP Envelope -->
+      <section class="section-rsvp" aria-label="RSVP">
+        <div id="rsvpTrigger" class="rsvp-envelope-card" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="rsvpModal">
+          <img
+            src="assets/rsvp-envelope.jpg"
+            alt="Open burgundy velvet RSVP envelope"
+            class="rsvp-envelope-img"
+          />
+          <div id="rsvpMedallion" class="rsvp-medallion-label">RSVP</div>
+          <div class="rsvp-card-overlay reveal-rsvp">
+            <h2 id="rsvpCardHeading" class="rsvp-card-heading"></h2>
+            <div class="flourish-divider flourish-divider--wine flourish-divider--sm" aria-hidden="true">
+              <svg viewBox="0 0 180 18" fill="none">
+                <path d="M8 9H72M108 9H172" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
+                <circle cx="90" cy="9" r="2.2" fill="currentColor" />
+              </svg>
+            </div>
+            <p id="rsvpCardDesc" class="rsvp-card-desc"></p>
+            <p id="rsvpCardPrompt" class="rsvp-card-prompt"></p>
+            <svg class="rsvp-bounce-chevron" viewBox="0 0 24 14" fill="none" aria-hidden="true">
+              <path d="M3 2l9 9 9-9" stroke="#5F0C2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 8: Grand Finale Closing Portrait & Tribute -->
+      <section class="section-portrait section-portrait--closing section-finale" aria-label="Closing Finale">
+        <div class="finale-particles" aria-hidden="true">
+          <span class="sparkle fs1"></span>
+          <span class="sparkle fs2"></span>
+          <span class="sparkle fs3"></span>
+          <span class="sparkle fs4"></span>
+          <span class="sparkle fs5"></span>
+          <span class="sparkle fs6"></span>
+          <span class="petal fp1"></span>
+          <span class="petal fp2"></span>
+          <span class="petal fp3"></span>
+        </div>
+
+        <div class="finale-arch-frame reveal-up">
+          <div class="portrait-glow">
+            <img id="closingPortraitImg" src="assets/couple-2.jpg" alt="Couple closing portrait" class="portrait-img" />
+            <div class="portrait-vignette" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="satin-drape-divider" aria-hidden="true">
+          <svg viewBox="0 0 440 70" preserveAspectRatio="none">
+            <path d="M0,12 Q110,56 220,24 T440,18 L440,70 L0,70 Z" fill="#380618" />
+            <path d="M0,18 Q130,52 240,22 T440,24" stroke="#C9A875" stroke-opacity="0.45" stroke-width="1.2" fill="none" />
+          </svg>
+        </div>
+
+        <div class="finale-tribute">
+          <h2 id="finaleHeading" class="script-heading script-heading--gold reveal-up"></h2>
+          <div class="flourish-divider flourish-divider--gold reveal-up" aria-hidden="true">
+            <svg viewBox="0 0 220 20" fill="none">
+              <path d="M12 10H88M132 10H208" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
+              <path d="M94 10C100 4 106 4 110 10C114 4 120 4 126 10C120 16 114 16 110 10C106 16 100 16 94 10Z" stroke="currentColor" stroke-width="1" />
+              <circle cx="110" cy="10" r="2" fill="currentColor" />
+            </svg>
+          </div>
+          <p id="finaleMessage" class="finale-message reveal-up"></p>
+
+          <div class="finale-crest reveal-up" aria-hidden="true">
+            <span id="finaleMonogram" class="finale-crest-text"></span>
+          </div>
+
+          <p id="finaleLockup" class="finale-lockup reveal-up"></p>
+
+          <div class="finale-actions reveal-up">
+            <button id="shareInviteBtn" type="button" class="pill-btn pill-btn--gold-outline">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+              </svg>
+              <span id="shareInviteLabel"></span>
+            </button>
+            <button id="backToTopBtn" type="button" class="pill-btn pill-btn--sm">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span id="backToTopLabel"></span>
+            </button>
+          </div>
+          <p id="shareToast" class="share-toast is-hidden" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- RSVP Modal Dialog -->
+  <div id="rsvpModalBackdrop" class="modal-backdrop is-hidden" aria-hidden="true">
+    <div id="rsvpModal" class="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle">
+      <button id="rsvpCloseBtn" class="modal-close-btn" type="button" aria-label="Close RSVP form">&times;</button>
+      <h2 id="rsvpModalTitle" class="modal-title"></h2>
+      <p id="rsvpDeadline" class="modal-subtitle"></p>
+
+      <form id="rsvpForm" class="rsvp-form" novalidate>
+        <div class="form-group">
+          <label id="labelName" for="rsvpName" class="form-label"></label>
+          <input id="rsvpName" name="name" type="text" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label id="labelPhone" for="rsvpPhone" class="form-label"></label>
+          <input id="rsvpPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class="form-input" required />
+        </div>
+
+        <fieldset class="form-group form-fieldset">
+          <legend id="labelAttending" class="form-label"></legend>
+          <div id="attendingRadios" class="radio-group"></div>
+        </fieldset>
+
+        <div class="form-group">
+          <label id="labelGuests" for="rsvpGuests" class="form-label"></label>
+          <input id="rsvpGuests" name="guests" type="number" min="1" max="20" class="form-input" required />
+        </div>
+
+        <fieldset id="hotelFieldset" class="form-group form-fieldset">
+          <legend id="labelHotel" class="form-label"></legend>
+          <div id="hotelRadios" class="radio-group"></div>
+        </fieldset>
+
+        <div id="notesGroup" class="form-group is-hidden">
+          <label id="labelNotes" for="rsvpNotes" class="form-label"></label>
+          <textarea id="rsvpNotes" name="notes" rows="2" class="form-input form-textarea"></textarea>
+        </div>
+
+        <p id="rsvpError" class="form-error is-hidden" role="alert"></p>
+
+        <button id="rsvpSubmitBtn" type="submit" class="modal-submit-btn"></button>
+      </form>
+
+      <div id="rsvpSuccessBox" class="rsvp-success is-hidden">
+        <div class="success-seal" aria-hidden="true">✓</div>
+        <p id="rsvpSuccessMsg" class="success-text"></p>
+        <div id="rsvpDeliveryActions" class="rsvp-delivery-actions"></div>
+        <button id="rsvpDoneBtn" type="button" class="modal-submit-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
