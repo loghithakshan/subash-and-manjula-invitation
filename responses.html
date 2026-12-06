@@ -349,6 +349,8 @@
             allRows = localRows.slice().reverse();
           }
         } catch (_) {
+          $("setupBanner").innerHTML = "<strong>Google Sheet Sync Notice:</strong> Could not fetch rows from Apps Script (check that your Apps Script Web App deployment has <em>Who has access: Anyone</em>). Showing RSVPs saved in this browser.";
+          $("setupBanner").classList.remove("is-hidden");
           allRows = localRows.slice().reverse();
         }
         render();

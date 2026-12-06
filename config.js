@@ -134,7 +134,7 @@ window.INVITATION_CONFIG = {
     savingLabel: "Saving...",
     successMessage: "Thank you! Your RSVP and warm wishes for Subash & Manjula have been saved.",
     // Paste your deployed Google Apps Script Web App URL (ending in /exec) below:
-    googleSheetWebhookUrl: "",
+    googleSheetWebhookUrl: "https://script.google.com/macros/s/AKfycbyu2rS6Op1X5liHFcH7Ik4sh8m4qHXAu36SBdMl4pH00_656WSeuioKihS-FogIIR0hoQ/exec",
     // Passcode to view the private /responses.html guest list dashboard:
     responsesPasscode: "2027",
     webhookUrl: "",
@@ -171,6 +171,6 @@ window.INVITATION_CONFIG = {
 
   music: {
     enabled: true,
-    src: "assets/bgm-thousand-years.m4a"
+    src: "assets/bgm-metro-proposal.m4a"
   }
 };
