@@ -198,7 +198,12 @@
       $("finaleHeading").textContent = cfg.finale.heading;
       $("finaleMessage").textContent = cfg.finale.message;
       $("finaleMonogram").textContent = cfg.finale.monogram;
-      $("finaleLockup").textContent = cfg.finale.lockup;
+      if ($("finaleLockupNames")) {
+        $("finaleLockupNames").textContent = cfg.finale.lockupNames || cfg.finale.lockup || "";
+      }
+      if ($("finaleLockupDate")) {
+        $("finaleLockupDate").textContent = cfg.finale.lockupDate || "";
+      }
       $("shareInviteLabel").textContent = cfg.finale.shareLabel;
       $("backToTopLabel").textContent = cfg.finale.topLabel;
     }

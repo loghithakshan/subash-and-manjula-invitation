@@ -163,7 +163,8 @@ window.INVITATION_CONFIG = {
     heading: "With Love & Gratitude",
     message: "Thank you for blessing us with your presence, love, and prayers as we celebrate this joyful milestone together.",
     monogram: "S & M",
-    lockup: "SUBASH CHANDRA BOSE & MANJULA • 9 FEBRUARY 2027",
+    lockupNames: "SUBASH CHANDRA BOSE & MANJULA",
+    lockupDate: "9 FEBRUARY 2027",
     shareLabel: "Share Invitation",
     topLabel: "Back to Top",
     copiedToast: "Invitation link copied!"

@@ -241,7 +241,7 @@ body.is-locked {
 .cover-names {
   margin: 0 0 11px;
   font-family: var(--font-cover);
-  font-size: clamp(23px, 6.1vw, 30px);
+  font-size: clamp(21px, 5.5vw, 26px);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.025em;
@@ -572,10 +572,10 @@ body.is-locked {
 
 .hero-lockup {
   position: absolute;
-  top: 286px;
+  top: 344px;
   left: 0;
   right: 0;
-  max-width: min(262px, 58vw);
+  max-width: min(260px, 59vw);
   margin: 0 auto;
   padding: 0 6px;
   text-align: center;
@@ -593,9 +593,9 @@ body.is-locked {
 
 .hero-name-line {
   font-family: var(--font-cover);
-  font-size: clamp(22px, 5.4vw, 27px);
+  font-size: clamp(21px, 5.2vw, 26px);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.075em;
   line-height: 1.14;
   text-transform: uppercase;
   color: #F7E8C9;
@@ -603,9 +603,9 @@ body.is-locked {
 }
 
 .hero-name-line--long {
-  font-size: clamp(19px, 4.6vw, 22.5px);
+  font-size: clamp(17.5px, 4.3vw, 21px);
   font-weight: 700;
-  letter-spacing: 0.055em;
+  letter-spacing: 0.05em;
   line-height: 1.18;
 }
 
@@ -1459,12 +1459,28 @@ body.is-locked {
 
 .finale-lockup {
   margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-cover);
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
   color: #F2DFBE;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+}
+
+.finale-lockup-names {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.35;
+}
+
+.finale-lockup-date {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  color: var(--gold-heading);
 }
 
 .finale-actions {

@@ -296,8 +296,12 @@
       const $ = (id) => document.getElementById(id);
       let allRows = [];
 
-      if (cfg.finale && cfg.finale.lockup) {
-        $("coupleHeader").textContent = cfg.finale.lockup;
+      if (cfg.finale) {
+        if (cfg.finale.lockupNames && cfg.finale.lockupDate) {
+          $("coupleHeader").textContent = `${cfg.finale.lockupNames} • ${cfg.finale.lockupDate}`;
+        } else if (cfg.finale.lockup) {
+          $("coupleHeader").textContent = cfg.finale.lockup;
+        }
       }
 
       function unlockDashboard() {
