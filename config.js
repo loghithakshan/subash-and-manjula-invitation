@@ -43,7 +43,7 @@ window.INVITATION_CONFIG = {
   },
 
   countdown: {
-    heading: ""Love Leads Us Here",
+    heading: "Love Leads Us Here",
     targetIso: "2027-02-09T18:00:00+05:30",
     labels: {
       days: "Days",
