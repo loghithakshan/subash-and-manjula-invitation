@@ -16,7 +16,7 @@ window.INVITATION_CONFIG = {
   },
 
   hero: {
-    firstName: "SUBASH CHANDRA BOSE",
+    firstName: "SUBASH",
     secondName: "MANJULA",
     ampersand: "&",
     dateDisplay: "9 FEBRUARY 2027"
@@ -43,7 +43,7 @@ window.INVITATION_CONFIG = {
   },
 
   countdown: {
-    heading: "The Celebration Begins",
+    heading: ""Love Leads Us Here",
     targetIso: "2027-02-09T18:00:00+05:30",
     labels: {
       days: "Days",
