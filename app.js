@@ -23,13 +23,13 @@
     if ($("cover3dNames")) $("cover3dNames").textContent = cfg.cover.coupleNames;
     if ($("cover3dDate")) $("cover3dDate").textContent = cfg.hero.dateDisplay;
 
-    // Hero
+    // Hero (keep both names in identical font family, weight, and size)
     const firstEl = $("heroFirstName");
     const secondEl = $("heroSecondName");
     firstEl.textContent = cfg.hero.firstName;
     secondEl.textContent = cfg.hero.secondName;
-    firstEl.classList.toggle("hero-name-line--long", cfg.hero.firstName.length > 12);
-    secondEl.classList.toggle("hero-name-line--long", cfg.hero.secondName.length > 12);
+    firstEl.classList.remove("hero-name-line--long");
+    secondEl.classList.remove("hero-name-line--long");
     $("heroAmpersand").textContent = cfg.hero.ampersand;
     $("heroDateDisplay").textContent = cfg.hero.dateDisplay;
 
